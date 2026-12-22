@@ -126,3 +126,28 @@ export function asList(names,pairs,previous=''){
   }
   return entries.concat(names.filter((_,i)=>!listed.has(i))).join('\n');
 }
+
+// Keep the names usable as plain input, including overlapping exclusions.
+// A person already in a group doesn't need a separate single entry.
+export function invitation(names,pairs,previous,url){
+  const grouped=new Set(pairs.flat().map(i=>names[i]));
+  const list=pairs.length
+    ?asList(names,pairs,previous).split('\n').filter(line=>!grouped.has(line))
+    :names;
+  return [
+    '🎄 *Christkindlziehen* ⭐',
+    'Die Wichtel sind ausgelost!\nÖffne den Link und gib deinen Namen ein.',
+    '👥 *Teilnehmer*\n'+list.join(', '),
+    '🎁 '+url
+  ].join('\n\n');
+}
+
+// Accept plain, WhatsApp and Markdown headings. Never open the pasted link.
+export function invitationList(text){
+  if(!text.trimStart().startsWith('🎄'))return null;
+  const lines=text.trim().split(/\r?\n/).map(s=>s.trim());
+  if(!/^🎄\s*\*{0,2}Christkindlziehen\*{0,2}\s*⭐/u.test(lines[0]))return null;
+  const start=lines.findIndex(s=>/^👥\s*\*{0,2}Teilnehmer\*{0,2}\s*:?$/u.test(s));
+  if(start<0||!/^🎁\s*\[?https?:\/\//u.test(lines.at(-1)))return null;
+  return lines.slice(start+1,-1).join('\n').trim();
+}

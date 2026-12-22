@@ -19,6 +19,12 @@ Eva + Paul
 
 Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Steht in einer Zeile `A+B` und in der nächsten `B+C`, dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
 
+## Einladung teilen
+
+„Einladung kopieren“ und „Teilen“ verwenden denselben Text. Die Teilnehmerliste zeigt standardmäßig auch die Ausschlüsse mit `+`. Entferne das Häkchen vor dem Teilen, wenn die Gruppe nur die Namen sehen soll. Den Link allein kannst du im Linkfeld markieren.
+
+Für eine neue Runde kannst du die komplette Einladung ins Namensfeld einfügen. Die App übernimmt die Teilnehmerliste mit den sichtbaren Ausschlüssen. Danach kannst du die Liste ändern und neu auslosen. Der alte Link bleibt gültig.
+
 ## Entwicklung
 
 - Lokal mit `python -m http.server 8000` starten. Die Seite läuft ohne Build und Backend.

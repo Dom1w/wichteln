@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { draw, encode, decode, validate, parseList, asList } from './draw.js';
+import { draw, encode, decode, validate, parseList, asList, invitation, invitationList } from './draw.js';
 
 function possible(n, pairs, used = []) {
   const i = used.length;
@@ -86,3 +86,29 @@ assert.equal(parseList(removed).pairs.length,3);
 assert.ok(!removed.includes('Eva + Paul'));
 assert.equal(parseList(asList(mixed.names,mixed.pairs,'A+B+C, b + C + D, A + B, E, F')).pairs.length,5);
 console.log('Group editing checks passed.');
+
+const party='Anna K. + Franz F., Maria, Lukas, Eva, Paul';
+const guests=parseList(party);
+const link='https://wichteln.kettemer.net/#v1.example';
+const message=invitation(guests.names,guests.pairs,party,link);
+assert.equal(invitationList(message),party);
+assert.ok(message.endsWith('🎁 '+link));
+assert.deepEqual(parseList(invitationList(message.replaceAll('*','').replaceAll('\n','\r\n'))),guests);
+assert.deepEqual(parseList(invitationList(message.replaceAll('*','**'))),guests);
+assert.equal(invitationList(party),null);
+assert.equal(invitationList(link),null);
+assert.equal(invitationList(invitation(guests.names,[],party,link)),guests.names.join(', '));
+function canonical({names,pairs}){
+  return [names.slice().sort(), pairs.map(edge=>edge.map(i=>names[i]).sort().join('+')).sort()];
+}
+for(const [raw,data] of [
+  ['A+B+C, b+C+D, A+B, E, F',mixed],
+  [original,{names:list.names,pairs:extra}],
+  [original,{names:list.names,pairs:remaining}],
+  ['Anna K + Franz F. + Lisa + Max\nMaria, Lukas, Eva + Paul',family]
+]){
+  const block=invitationList(invitation(data.names,data.pairs,raw,link));
+  assert.deepEqual(canonical(parseList(block)),canonical(data));
+}
+assert.equal(invitationList(invitation(list.names,extra,original,link)),'Anna K. + Franz F., Eva + Paul + Lisa, Maria + Lukas');
+console.log('Invitation copy and re-import checks passed.');

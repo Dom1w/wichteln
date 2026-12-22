@@ -77,7 +77,14 @@ select{padding:12px 6px}
  .pairInput select{padding-inline:3px;font-size:16px}
 }
 #letterForm button,dialog button{margin-top:22px}
-#share .row{justify-content:center}
+#share .row{justify-content:center;flex-wrap:wrap;margin-top:12px}
+#share>p:first-of-type{margin-bottom:16px}
+#includeLabel{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:6px auto -6px;font-size:15px;cursor:pointer}
+#includePairs{width:18px;height:18px;accent-color:var(--gold);margin:0;cursor:pointer}
+#copyStatus{color:var(--gold);font-size:14px}
+#copyStatus:not(:empty),#manualCopy{margin-top:12px}
+#manualCopy{overflow-wrap:anywhere}
+@media(max-width:380px){#copy{padding-inline:14px}#send{padding-inline:6px}}
 .note,#error,#status{font-size:14px;line-height:1.55;margin:20px auto 0}
 #error,#status{color:var(--gold);max-width:390px}
 #error:empty,#status:empty{display:none}

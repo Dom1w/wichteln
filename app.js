@@ -1,4 +1,4 @@
-import {key,parseList,asList,draw,encode,decode} from './draw.js?v=7';
+import {key,parseList,asList,draw,encode,decode,invitation,invitationList} from './draw.js?v=10';
 const $=id=>document.getElementById(id);
 const body=document.body;
 let names=[],pairs=[],group,scene,context,timeout;
@@ -95,6 +95,7 @@ $('start').onclick=()=>{
   // Start fresh even when the browser restored previous form values.
   // Going back from the exclusions step keeps the list for editing.
   $('namesForm').reset();
+  $('includePairs').checked=true;
   show('people');
   renderEntries();
 };
@@ -121,12 +122,13 @@ function fitEntries(){
 }
 function normalizeEntries(){
   const text=input.value;
-  if(!/[,;]/.test(text))return;
+  const invited=invitationList(text);
+  if(invited===null && !/[,;]/.test(text))return;
   const {selectionStart:start,selectionEnd:end,selectionDirection:direction}=input;
   const lines=s=>s.replace(/[,;][ \t]*/g,'\n');
   const at=i=>lines(text.slice(0,i)).length;
-  input.value=lines(text);
-  input.setSelectionRange(at(start),at(end),direction);
+  input.value=lines(invited??text);
+  if(invited===null)input.setSelectionRange(at(start),at(end),direction);
 }
 function renderEntries(){
   const nodes=document.createDocumentFragment();
@@ -197,22 +199,40 @@ $('draw').onclick=()=>{
   const hash=encode(names,order);
   $('url').value=location.origin+location.pathname+hash;
   group=decode(hash);
+  $('includeLabel').hidden=!pairs.length;
+  resetCopy();
   $('send').hidden=!navigator.share;
   show('share');
 };
 $('url').onclick=()=>$('url').select();
+function resetCopy(){
+  $('manualCopy').hidden=true;
+  $('manualCopy').value='';
+  $('copyStatus').textContent='';
+}
+$('includePairs').onchange=resetCopy;
+function invitationText(){
+  return invitation(names,$('includePairs').checked?pairs:[],input.value,$('url').value);
+}
 $('copy').onclick=async()=>{
+  resetCopy();
+  const text=invitationText();
   try{
-    await navigator.clipboard.writeText($('url').value);
-    $('status').textContent='Der Link ist kopiert.';
+    await navigator.clipboard.writeText(text);
+    $('copyStatus').textContent='Einladung kopiert.';
   }catch{
-    $('url').select();
-    $('status').textContent='Kopiere den markierten Link.';
+    const box=$('manualCopy');
+    box.value=text;
+    box.hidden=false;
+    box.focus();
+    box.select();
+    $('copyStatus').textContent='Kopiere den markierten Einladungstext.';
   }
 };
 $('send').onclick=async()=>{
-  try{await navigator.share({title:'Christkindlziehen',url:$('url').value})}
-  catch(err){if(err.name!=='AbortError') $('error').textContent='Bitte kopiere den Link zum Teilen.'}
+  resetCopy();
+  try{await navigator.share({text:invitationText()})}
+  catch(err){if(err.name!=='AbortError')$('copyStatus').textContent='Bitte kopiere die Einladung zum Teilen.'}
 };
 $('own').onclick=()=>{
   $('person').value='';$('backLink').hidden=false;show('open');

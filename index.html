@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Das Jesuskind in einer goldenen Krippe unter dem Stern von Bethlehem">
   <link rel="icon" href="star.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="script.woff2">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script type="module" src="app.js?v=9"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script type="module" src="app.js?v=10"></script>
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
@@ -83,9 +83,12 @@
       </section>
       <section id="share" hidden>
         <h2>Es ist ausgelost!</h2>
-        <p>Schick diesen Link an alle, die mitmachen.</p>
+        <p>Die Einladung enthält alle Namen und den Gruppenlink.</p>
         <input id="url" aria-label="Gruppenlink" readonly>
-        <div class="row"><button id="copy" class="primary">Link kopieren</button><button id="send">Teilen</button></div>
+        <label id="includeLabel"><input type="checkbox" id="includePairs" autocomplete="off" checked> Ausschlüsse mit + teilen</label>
+        <div class="row"><button id="copy" class="primary">Einladung kopieren</button><button id="send">Teilen</button></div>
+        <div id="copyStatus" role="status"></div>
+        <textarea id="manualCopy" aria-label="Einladung zum Kopieren" rows="6" readonly hidden></textarea>
         <p class="note">Nur für eure Gruppe. Wer den Link hat, kann mit einem beliebigen Namen auch fremde Ergebnisse öffnen. Eine neue Ziehung lässt alte Links gültig.</p>
         <button id="own">Meinen Brief öffnen <svg><use href="#arrow"/></svg></button>
         <button data-go="rules">Zurück</button>
@@ -133,7 +136,7 @@
       <p>Das funktioniert auf Vertrauensbasis. Mit dem Link lassen sich alle Briefe lesen.</p>
     </div>
     <div id="data">
-      <p>Die Auslosung läuft in deinem Browser. Namen und Zuordnungen stehen codiert, unverschlüsselt im Link hinter dem #. Ausschlüsse bleiben bei dir. Teile den Link nur mit deiner Gruppe und nutze am besten Spitznamen.</p>
+      <p>Die Auslosung läuft in deinem Browser. Namen und Zuordnungen stehen codiert, unverschlüsselt im Link hinter dem #. Die Einladung enthält die Namen und standardmäßig auch die Ausschlüsse. Du kannst die Ausschlüsse vor dem Teilen abwählen. Teile den Link nur mit deiner Gruppe und nutze am besten Spitznamen.</p>
       <p>Beim Laden der Seite erhält GitHub Pages technische Zugriffsdaten wie deine IP-Adresse. Der Browser überträgt den Teil nach dem # dabei nicht. Der vollständige Link kann im Verlauf und in Messengern gespeichert sein.</p>
       <p>Die App verwendet keine Werbung und keine Analysedienste.</p>
       <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">Datenschutzerklärung von GitHub</a>
