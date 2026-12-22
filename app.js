@@ -113,6 +113,12 @@ function alignFrames(){
   frames.style.width=input.clientWidth+'px';
   frames.style.transform='translateY('+(-input.scrollTop)+'px)';
 }
+function fitEntries(){
+  // Keep the entire last frame visible as the caret reaches the bottom.
+  if(document.activeElement===input && input.selectionStart===input.value.length)
+    input.scrollTop=input.scrollHeight;
+  alignFrames();
+}
 function normalizeEntries(){
   const text=input.value;
   if(!/[,;]/.test(text))return;
@@ -121,7 +127,6 @@ function normalizeEntries(){
   const at=i=>lines(text.slice(0,i)).length;
   input.value=lines(text);
   input.setSelectionRange(at(start),at(end),direction);
-  if(end===text.length)input.scrollTop=input.scrollHeight;
 }
 function renderEntries(){
   const nodes=document.createDocumentFragment();
@@ -133,7 +138,7 @@ function renderEntries(){
     nodes.append(line);
   }
   frames.replaceChildren(nodes);
-  alignFrames();
+  fitEntries();
 }
 function editEntries(event){
   resetMessages();
@@ -143,7 +148,7 @@ function editEntries(event){
 input.addEventListener('scroll',alignFrames,{passive:true});
 input.addEventListener('input',editEntries);
 input.addEventListener('compositionend',editEntries);
-new ResizeObserver(alignFrames).observe(input);
+new ResizeObserver(fitEntries).observe(input);
 window.addEventListener('pageshow',renderEntries);
 $('namesForm').onsubmit=e=>{
   e.preventDefault();

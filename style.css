@@ -158,16 +158,47 @@ body.picture #snow{pointer-events:none}
 body.picture #view{color:var(--gold);border-color:var(--gold)}
 body.picture header{background:none}
 
+/* The mirror sets the natural height. The editor alone can shrink once
+   the title, actions and page controls reach the edges of the viewport. */
+body[data-page=people]:not(.picture){height:100vh;height:100dvh;min-height:0}
+body[data-page=people]:not(.picture) :is(header,footer){padding-block:clamp(6px,1.65dvh,20px)}
+body[data-page=people]:not(.picture) main{flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;padding-block:0}
+body[data-page=people]:not(.picture) #content,#people,#namesForm{display:flex;flex-direction:column;min-height:0}
+#content #people{margin:0 auto}
+body[data-page=people] .ornament{flex:0 10000 64px;container:decoration / size;overflow:clip;margin:0 auto;width:100%}
+@container decoration (height < 46px){
+ .ornament>*,.ornament:before,.ornament:after{visibility:hidden}
+}
+#people h2{margin-bottom:0}
+#people .row{margin-top:clamp(10px,2dvh,22px)}
+@media(max-width:860px) and (min-height:521px), (max-width:860px) and (orientation:portrait){
+ /* Give up the space above the form before scrolling the list. */
+ body[data-page=people]:not(.picture) #landscape{position:relative;top:0;order:1;flex:0 10000 min(35svh,65vw);height:auto}
+ body[data-page=people]:not(.picture) main{order:2}
+ body[data-page=people]:not(.picture) footer{order:3}
+}
+@media(max-height:740px){
+ body[data-page=people] .ornament{display:none}
+}
+@media(max-height:520px){
+ body[data-page=people]:not(.picture) :is(header,footer){padding-block:2px}
+ #people h2{font-size:28px}
+ #people #namesHint{font-size:14px;line-height:1.3;margin:4px auto 8px}
+ #namesHint br{display:none}
+ #people .row{margin-top:6px}
+ #namesForm button{min-height:40px;padding-block:6px}
+}
 #people strong{color:var(--gold);white-space:nowrap}
 #people p{font-size:16px;margin-bottom:16px}
-.editor{position:relative;overflow:hidden;background:#071731ed;border:1px solid #c8d8ef55;border-radius:14px;text-align:left;text-shadow:none}
+.editor{--line-height:38px;position:relative;min-height:56px;overflow:clip;background:#071731ed;border:1px solid #c8d8ef55;border-radius:14px;text-align:left;text-shadow:none}
 .editor:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px #ffdf9c30}
-#names,#frames{font:400 16px/38px DM,sans-serif;letter-spacing:normal;padding:8px 17px 8px 38px;white-space:pre-wrap;overflow-wrap:break-word}
-#names{position:relative;background:transparent;border:none;outline:none;min-height:130px;max-height:55vh}
-#frames{position:absolute;top:0;left:0;pointer-events:none;color:transparent}
-#frames>div{position:relative;min-height:38px}
-#frames [data-number]:before{content:"";position:absolute;inset:2px -9px 2px -30px;border:1px solid #eec37291;border-radius:10px;background:#eeb8510d}
-#frames [data-number]:after{content:attr(data-number);position:absolute;top:0;left:-29px;width:28px;color:var(--gold);font:600 11px/38px DM,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+#names,#frames{font:400 16px/var(--line-height) DM,sans-serif;letter-spacing:normal;padding:8px 38px 8px 17px;white-space:pre-wrap;overflow-wrap:break-word}
+#names{position:absolute;inset:0;height:100%;resize:none;background:transparent;border:none;outline:none;overflow-y:auto}
+#frames{min-height:calc(5 * var(--line-height) + 16px);pointer-events:none;color:transparent}
+#frames>div{position:relative;min-height:var(--line-height)}
+#frames [data-number]:before{content:"";position:absolute;inset:2px -30px 2px -9px;border:1px solid #eec37291;border-radius:10px;background:#eeb8510d}
+#frames [data-number]:after{content:attr(data-number);position:absolute;top:0;right:-29px;width:28px;color:var(--gold);font:600 11px/var(--line-height) DM,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+@media(max-height:520px){.editor{--line-height:31px}}
 #names::placeholder{color:#9baac0;opacity:1}
 
 /* Warm light follows the child. Keep the cross above the face. */
