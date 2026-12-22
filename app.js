@@ -3,54 +3,31 @@ const $=id=>document.getElementById(id);
 const body=document.body;
 let names=[],pairs=[],group,scene,context,timeout;
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sound=false, villageScene, loading;
+let sound=false;
 function pressed(id,active) { $(id).setAttribute('aria-pressed',String(active)); }
 
 function positionLights(){
   const {clientWidth:w,clientHeight:h}=$('art');
   const width=Math.max(w,1.5*h), height=width/1.5;
-  const village=body.classList.contains('village');
+  // Match object-fit: cover so taps follow the artwork across screen sizes.
   function place(id,x,y){
     $(id).style.left=(w-width)*(innerWidth<=860?.52:.58)+width*x+'px';
     $(id).style.top=(h-height)*.1+height*y+'px';
   }
-  if(village){
-    $('starlight').style.left='48.5%';
-    $('starlight').style.top='13.5%';
-    return;
-  }
   place('starlight',.293,.093);
   place('lantern',.666,.277);
+  place('manger',.661,.63);
+  $('manger').style.width=width*.235+'px';
 }
-function style(village) {
-  body.classList.toggle('village',village);
-  pressed('wood',!village);
-  pressed('village',village);
-  positionLights();
-  villageScene?.mode(village,paused);
-  if(village && !loading){
-    loading=import('./village.js').then(({buildVillage})=>{
-      villageScene=buildVillage($('mountains'),paused);
-      villageScene.mode(body.classList.contains('village'),paused);
-    }).catch(()=>{
-      style(false);loading=null;
-      $('error').textContent='Das Alpendorf konnte nicht geladen werden. Bitte versuche es noch einmal.';
-    });
-  }
-}
-try{style(localStorage.getItem('wichteln.art')==='village')}catch{style(false)}
-for(const id of ['wood','village']) $(id).onclick=()=>{
-  style(id==='village');
-  try{localStorage.setItem('wichteln.art',id)}catch{}
-};
+positionLights();
 new ResizeObserver(positionLights).observe($('art'));
 function motion(){
   pressed('motion',paused);
   body.classList.toggle('paused',paused);
+  if(paused)document.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));
   $('motion').title=paused?'Animation abspielen':'Animation pausieren';
   $('motion').setAttribute('aria-label',$('motion').title);
   scene?.pause(paused);
-  villageScene?.mode(body.classList.contains('village'),paused);
 }
 motion();
 $('motion').onclick=()=>{paused=!paused;motion()};
@@ -206,7 +183,6 @@ $('letterForm').onsubmit=e=>{
   const start=$('starlight').getBoundingClientRect(),end=$('content').getBoundingClientRect();
   timeout=setTimeout(reveal,1850);
   scene.fly(start,end);
-  if(body.classList.contains('village'))villageScene?.fly();
 };
 $('hide').onclick=()=>show('open');
 function picture(active){
@@ -294,7 +270,7 @@ function canvasWinter(){
 
 // A short wind impulse displaces nearby flakes, then lets them settle.
 // Pointer listeners are passive, so the browser retains scroll and zoom.
-let previous,moveTime=0,returnTimer;
+let previous,moveTime=0;
 function interact(e){
   if(paused || $('details').open || e.target.closest('button,input,textarea,select,a,form,dialog'))return;
   const x=e.clientX,y=e.clientY,now=performance.now();
@@ -306,11 +282,6 @@ function interact(e){
   previous={x,y,time:now};
   moveTime=now;
   const clamp=n=>Math.min(1,Math.max(-1,n));
-  if(body.classList.contains('village')){
-    villageScene?.move(clamp((x-rect.left)/rect.width*2-1),clamp((y-rect.top)/rect.height*2-1));
-    clearTimeout(returnTimer);
-    returnTimer=setTimeout(()=>villageScene?.move(0,0),2000);
-  }
   const vx=down?0:clamp((x-last.x)/24),vy=down?0:clamp((y-last.y)/24);
   const reach=Math.min(innerWidth*.52,310);
   scene?.wind((px,py,t,depth)=>{
@@ -323,13 +294,17 @@ function interact(e){
     return [px+force*(dx*push+vx*124-dy*.27),py+force*(dy*push+vy*94+dx*.27-14)];
   });
   if(!down)return;
-  for(const id of ['lantern','starlight']){
+  for(const id of ['manger','lantern','starlight']){
     const el=$(id),r=el.getBoundingClientRect();
-    if(Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)>Math.max(44,r.width*.52))continue;
+    const radius=Math.max(35,r.width*.52);
+    const vertical=id==='manger'?Math.max(32,radius*.7):radius;
+    if(Math.hypot((x-r.left-r.width/2)/radius,(y-r.top-r.height/2)/vertical)>1)continue;
     el.classList.remove('lit');
     void el.offsetWidth;
     el.classList.add('lit');
-    el.addEventListener('animationend',()=>el.classList.remove('lit'),{once:true});
+    // A second tap restarts the full glow, even if the last one is still fading.
+    clearTimeout(el.fade);
+    el.fade=setTimeout(()=>el.classList.remove('lit'),id==='manger'?2550:1700);
     chime();
     break;
   }

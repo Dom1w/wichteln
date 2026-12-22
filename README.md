@@ -1,8 +1,8 @@
 # Christkindlziehen
 
-[Wichtelrunde starten](https://dom1w.github.io/wichteln/)
+[Wichtelrunde starten](https://wichteln.kettemer.net/)
 
-Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optional gegenseitige Ausschlüsse festlegen und einmal auslosen. Jede Person gibt ihren Namen ein und öffnet ihren Brief. Holzkrippe und Alpendorf sind unabhängig vom Ergebnis umschaltbar.
+Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optional gegenseitige Ausschlüsse festlegen und einmal auslosen. Jede Person gibt ihren Namen ein und öffnet ihren Brief.
 
 **Für vertraute Gruppen.** Der Link enthält Namen und Zuordnung im URL-Fragment, unverschlüsselt und ohne Identitätsprüfung. Wer ihn hat, kann alle Ergebnisse lesen. Nur Spitznamen verwenden. Alte Links bleiben nach einer neuen Ziehung gültig.
 
@@ -27,4 +27,4 @@ Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Beim Eintragen und 
 
 ## Gestaltung
 
-Die Holzkrippe ist ein KI-generiertes Bild. Das Alpendorf entsteht aus 3D-Geometrie mit Three.js, prozeduralem Himmel und Licht. Ohne WebGL zeichnet ein Software-Renderer dieselben Dreiecke. Tippen lässt Stern und Laterne leuchten. Streichen bewegt Schnee und Kamera. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).
+Die Holzkrippe und das Vorschaubild für Gruppenlinks sind KI-generiert. Ein Tippen auf das Jesuskind lässt ein goldenes Kreuz über der Krippe aufleuchten. Stern und Laterne reagieren auf Berührung. Streichen wirbelt den Schnee auf. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).

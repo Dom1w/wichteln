@@ -8,28 +8,19 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:col
 #landscape,#snow,#art,#art img,#landscape:after{position:fixed;inset:0;pointer-events:none}
 #landscape{overflow:hidden;z-index:-3}
 #art{position:absolute;left:auto;width:max(87vw,128vh);height:100%;mask-image:linear-gradient(to right,transparent,#000 22%)}
-#art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:58% 10%;transition:opacity .85s}
-#mountains,#mountains canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#mountains{opacity:0;transition:opacity .6s;background:#081730}
-#mountains canvas:last-child{mix-blend-mode:screen}
-.village #mountains{opacity:1}
-.village #art img{opacity:0}
-.village #lantern{left:var(--lamp-x,74%)!important;top:var(--lamp-y,70%)!important;width:12%}
-.village #starlight{width:12%}
+#art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:58% 10%}
 #landscape{touch-action:pan-y}
 body.picture{touch-action:pan-y}
 #art i:after{content:"";position:absolute;inset:-55%;background:radial-gradient(closest-side,#fffbd7 2%,#ffd772bc 16%,#ffb22255 41%,transparent 99%);opacity:0}
 #art i.lit:after{animation:flare 1.65s both}
-@keyframes flare{0%{opacity:0;transform:scale(.3)}15%{opacity:1}50%{opacity:.68}100%{opacity:0;transform:scale(1.33)}}
+@keyframes flare{0%{opacity:0;transform:scale(.3)}15%{opacity:.68}50%{opacity:.44}100%{opacity:0;transform:scale(1.33)}}
 #art i.lit{animation:none;opacity:1}
-body.village #art{max-width:100vw}
-body.village:not(.picture) #landscape:after{background:linear-gradient(90deg,#06142bfc 0%,#071831ef 19%,#071733a6 38%,#07173318 56%,transparent 66%),linear-gradient(0deg,#040f24cc,transparent 23%)}
 #landscape:after{content:"";background:linear-gradient(90deg,#06142bf7 0%,#071831e8 20%,#071733a6 37%,#07173336 53%,transparent 66%),linear-gradient(0deg,#040f24cc,transparent 23%,transparent 82%,#02091e77)}
 #starlight,#lantern{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;width:13%;background:radial-gradient(closest-side,#fffbd1ba,#ffc24a51 33%,transparent);mix-blend-mode:screen;animation:glow 3.2s ease-in-out infinite alternate}
 #lantern{width:18%;animation-duration:1.9s;opacity:.5}
 @keyframes glow{0%{filter:opacity(.2)}100%{filter:opacity(1)}}
 #snow{width:100%;height:100%;z-index:-1}
-header,footer,.row,#themes,#pairForm,.ornament{display:flex;align-items:center}
+header,footer,.row,#pairForm,.ornament{display:flex;align-items:center}
 header,footer{padding:clamp(20px,4vh,44px) 4.5vw;gap:14px;justify-content:space-between}
 button,textarea,select,input{font:inherit;color:inherit}
 button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:550;transition:.24s}
@@ -39,10 +30,7 @@ button:active{scale:.98}
 svg{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #brand{font:600 32px DisplayFace,serif;padding:0 3px;letter-spacing:-.04em}
 #brand img{width:36px;filter:drop-shadow(0 0 8px #fbc35577)}
-#themes,.round{background:#07162bd9;border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(12px);box-shadow:0 3px 14px #0001}
-#themes{margin-left:auto;padding:4px}
-#themes button{font-size:14px;min-height:36px;border-radius:24px;padding:7px 16px}
-#themes [aria-pressed=true]{color:#241b0f;background:linear-gradient(110deg,#ffebbf,#edc680)}
+.round{background:#07162bd9;border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(12px);box-shadow:0 3px 14px #0001}
 .round{width:46px;height:46px;padding:0}
 .round:hover{background:#162741}
 .round svg{width:21px;height:21px;--off:inline;--on:none}
@@ -108,8 +96,6 @@ body.paused *{animation:none!important;transition:none!important}
  header{padding:14px 4vw;gap:8px;order:0}
  #brand{font-size:24px;gap:5px}
  #brand img{width:25px}
- #themes{padding:3px}
- #themes button{font-size:12px;min-height:33px;padding:6px 10px;gap:5px}
  .round{height:40px;width:40px;min-height:40px}
  #landscape{position:absolute;height:min(56svh,77vw);top:60px}
  #art{width:100%;height:100%;mask-image:none}
@@ -134,13 +120,9 @@ body.paused *{animation:none!important;transition:none!important}
 }
 @media(max-width:500px){
  .wide{display:none}#home p{max-width:340px}
- #brand{font-size:21px}#themes button{padding:5px 8px}
-}
-@media(max-width:395px){
- #themes svg{display:none}
+ #brand{font-size:23px}
 }
 @media(max-width:355px){
- #brand{font-size:0}#brand img{width:30px}
  .primary{padding:12px 16px}
 }
 @media(max-height:520px) and (orientation:landscape) and (max-width:860px){
@@ -168,15 +150,20 @@ body.picture header{background:none}
 #people strong{color:var(--gold);white-space:nowrap}
 #people p{font-size:16px;margin-bottom:16px}
 #names{font-size:16px}
-@media(min-width:861px) and (min-aspect-ratio: 17/10){
- .village #art{width:min(87vw,160vh)}
-}
-@media(max-width:425px){#themes svg{display:none}}
 
-@media(max-width:860px) and (min-height:521px), (max-width:860px) and (orientation:portrait){
- body.village:not(.picture) #landscape:after{background:linear-gradient(0deg,var(--navy),transparent 16%,transparent 91%,var(--navy))}
-}
-@media(min-width:861px) and (max-aspect-ratio:5/4){
- body.village:not(.picture) #art{height:82vw;top:8%}
-}
-body.picture.village #art{width:min(100vw,150dvh);height:min(66.6667vw,100dvh)}
+/* Warm light follows the child. Keep the cross above the face. */
+#manger{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+#manger::before,#manger::after,.cross{position:absolute;opacity:0}
+#manger::before,#manger::after{content:"";inset:-33%;border-radius:50%;mix-blend-mode:screen}
+#manger::before{background:radial-gradient(closest-side,#fffbdca8,#ffc94f75 26%,#ffb12b47 50%,transparent 100%)}
+#manger::after{inset:-22%;background:repeating-conic-gradient(from 6deg,#fff1af5c 0deg,transparent 4deg,transparent 12deg);mask-image:radial-gradient(closest-side,transparent 8%,black 29%,transparent 98%)}
+.cross{left:49%;bottom:75%;width:30%;height:45%;color:#fffef0;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffda59) drop-shadow(0 0 15px #ffb930)}
+.cross:before,.cross:after{content:"";position:absolute;background:currentColor;border-radius:20%}
+.cross:before{width:12%;height:100%;left:44%}
+.cross:after{width:100%;height:8%;top:29%}
+#manger.lit::before{animation:radiance 2.5s ease both}
+#manger.lit::after{animation:radiance 2.25s .08s ease both}
+#manger.lit .cross{animation:appear 2.28s .12s ease both}
+@keyframes radiance{0%{opacity:0;transform:scale(.5)}22%{opacity:1}52%{opacity:.94;transform:scale(1)}100%{opacity:0;transform:scale(1.16)}}
+@keyframes appear{0%{opacity:0;transform:translateY(17%) scale(.82)}22%,57%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7%)}}
+body.paused #manger::before,body.paused #manger::after,body.paused #art i:after{animation:none}
