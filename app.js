@@ -1,9 +1,9 @@
-import {key,parseList,asList,draw,encode,decode} from './draw.js?v=2';
+import {key,parseList,asList,draw,encode,decode} from './draw.js?v=3';
 const $=id=>document.getElementById(id);
 const body=document.body;
 let names=[],pairs=[],group,scene,context,timeout;
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sound=false;
+let sound=false, villageScene, loading;
 function pressed(id,active) { $(id).setAttribute('aria-pressed',String(active)); }
 
 function positionLights(){
@@ -14,14 +14,29 @@ function positionLights(){
     $(id).style.left=(w-width)*(innerWidth<=860?.52:.58)+width*x+'px';
     $(id).style.top=(h-height)*.1+height*y+'px';
   }
-  place('starlight',village ? .525 : .293, village ? .16 : .093);
-  place('lantern',village ? .708 : .666, village ? .68 : .277);
+  if(village){
+    $('starlight').style.left='48.5%';
+    $('starlight').style.top='13.5%';
+    return;
+  }
+  place('starlight',.293,.093);
+  place('lantern',.666,.277);
 }
 function style(village) {
   body.classList.toggle('village',village);
   pressed('wood',!village);
   pressed('village',village);
   positionLights();
+  villageScene?.mode(village,paused);
+  if(village && !loading){
+    loading=import('./village.js').then(({buildVillage})=>{
+      villageScene=buildVillage($('mountains'),paused);
+      villageScene.mode(body.classList.contains('village'),paused);
+    }).catch(()=>{
+      style(false);loading=null;
+      $('error').textContent='Das Alpendorf konnte nicht geladen werden. Bitte versuche es noch einmal.';
+    });
+  }
 }
 try{style(localStorage.getItem('wichteln.art')==='village')}catch{style(false)}
 for(const id of ['wood','village']) $(id).onclick=()=>{
@@ -35,11 +50,12 @@ function motion(){
   $('motion').title=paused?'Animation abspielen':'Animation pausieren';
   $('motion').setAttribute('aria-label',$('motion').title);
   scene?.pause(paused);
+  villageScene?.mode(body.classList.contains('village'),paused);
 }
 motion();
 $('motion').onclick=()=>{paused=!paused;motion()};
 if (!$('snow').getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})) scene=canvasWinter();
-else import('./snow.js').then(({winter})=>{
+else import('./snow.js?v=4').then(({winter})=>{
   scene=winter($('snow'),paused);
 }).catch(()=>{scene=canvasWinter()});
 
@@ -190,6 +206,7 @@ $('letterForm').onsubmit=e=>{
   const start=$('starlight').getBoundingClientRect(),end=$('content').getBoundingClientRect();
   timeout=setTimeout(reveal,1850);
   scene.fly(start,end);
+  if(body.classList.contains('village'))villageScene?.fly();
 };
 $('hide').onclick=()=>show('open');
 function picture(active){
@@ -209,7 +226,7 @@ function canvasWinter(){
   const ctx=canvas.getContext('2d');
   if(!ctx){canvas.hidden=true;return null}
   const flakes=Array.from({length:220},()=>[Math.random(),Math.random(),Math.random()]);
-  let frame,w,h,last=0,flight,seconds=0;
+  let frame,w,h,last=0,flight,seconds=0,gust;
   function fit(){
     w=innerWidth;h=innerHeight;
     const scale=Math.min(devicePixelRatio,1.5);
@@ -256,8 +273,9 @@ function canvasWinter(){
     const count=Math.min(flakes.length,Math.floor(w*h/5800)+33);
     for(let i=0;i<count;i++){
       const [x,y,z]=flakes[i];
-      const px=(x*(w+50)+6*seconds+16*Math.sin(.64*seconds+i))%(w+50)-25;
-      const py=(y*(h+18)+seconds*(11+24*z))%(h+18)-9;
+      let px=(x*(w+50)+6*seconds+16*Math.sin(.64*seconds+i))%(w+50)-25;
+      let py=(y*(h+18)+seconds*(11+24*z))%(h+18)-9;
+      if(gust)[px,py]=gust(px,py,now,z);
       ctx.globalAlpha=.25+.43*z;
       ctx.beginPath();ctx.arc(px,py,.55+1.6*z*z,0,Math.PI*2);ctx.fill();
     }
@@ -269,7 +287,52 @@ function canvasWinter(){
     if(!value)frame=requestAnimationFrame(tick);
   }
   pause(paused);
-  return {pause,fly(from,to){
+  return {pause,wind(fn){gust=fn},fly(from,to){
     flight={start:performance.now(),x:from.left+from.width/2,y:from.top+from.height/2,u:to.left+to.width/2,v:to.top+to.height*.45};
   }};
 }
+
+// A short wind impulse displaces nearby flakes, then lets them settle.
+// Pointer listeners are passive, so the browser retains scroll and zoom.
+let previous,moveTime=0,returnTimer;
+function interact(e){
+  if(paused || $('details').open || e.target.closest('button,input,textarea,select,a,form,dialog'))return;
+  const x=e.clientX,y=e.clientY,now=performance.now();
+  const rect=$('art').getBoundingClientRect();
+  if(y<rect.top||y>rect.bottom||x<rect.left||x>rect.right)return;
+  const down=e.type==='pointerdown';
+  if(!down && now-moveTime<32)return;
+  const last=previous&&now-previous.time<220?previous:{x,y};
+  previous={x,y,time:now};
+  moveTime=now;
+  const clamp=n=>Math.min(1,Math.max(-1,n));
+  if(body.classList.contains('village')){
+    villageScene?.move(clamp((x-rect.left)/rect.width*2-1),clamp((y-rect.top)/rect.height*2-1));
+    clearTimeout(returnTimer);
+    returnTimer=setTimeout(()=>villageScene?.move(0,0),2000);
+  }
+  const vx=down?0:clamp((x-last.x)/24),vy=down?0:clamp((y-last.y)/24);
+  const reach=Math.min(innerWidth*.52,310);
+  scene?.wind((px,py,t,depth)=>{
+    const elapsed=Math.max(0,(t-now)/1300);
+    if(elapsed>=1){scene?.wind(null);return [px,py]}
+    const dx=px-x,dy=py-y,d=Math.hypot(dx,dy);
+    if(d>reach)return [px,py];
+    const force=(1-d/reach)**1.5*(1-elapsed)**2*(.55+depth)*Math.min(1,elapsed*13+.26);
+    const push=(down?135:46)/(d+12);
+    return [px+force*(dx*push+vx*124-dy*.27),py+force*(dy*push+vy*94+dx*.27-14)];
+  });
+  if(!down)return;
+  for(const id of ['lantern','starlight']){
+    const el=$(id),r=el.getBoundingClientRect();
+    if(Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)>Math.max(44,r.width*.52))continue;
+    el.classList.remove('lit');
+    void el.offsetWidth;
+    el.classList.add('lit');
+    el.addEventListener('animationend',()=>el.classList.remove('lit'),{once:true});
+    chime();
+    break;
+  }
+}
+window.addEventListener('pointermove',interact,{passive:true});
+window.addEventListener('pointerdown',interact,{passive:true});

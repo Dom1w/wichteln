@@ -44,3 +44,11 @@ for(const invalid of ['Anna+','+Max','A+B+C','A+a','A,a,B','A++B']){
   assert.throws(()=>parseList(invalid));
 }
 console.log('Bulk input checks passed.');
+const initials=parseList('Anna K + Franz F\nAnna K. + Lisa, anna M. + FRANZ F.');
+assert.deepEqual(initials.names,['Anna K','Franz F','Lisa','anna M.']);
+assert.deepEqual(initials.pairs,[[0,1],[0,2],[3,1]]);
+assert.deepEqual(parseList('Anna K. + Franz F.\nAnna K, Franz F').pairs,[[0,1]]);
+assert.throws(()=>parseList('Anna K. + anna k'));
+assert.throws(()=>parseList('Anna K., Anna K, Franz'));
+assert.throws(()=>parseList('..., Peter'));
+console.log('Initial checks passed.');

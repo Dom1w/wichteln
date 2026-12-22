@@ -9,8 +9,21 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:col
 #landscape{overflow:hidden;z-index:-3}
 #art{position:absolute;left:auto;width:max(87vw,128vh);height:100%;mask-image:linear-gradient(to right,transparent,#000 22%)}
 #art img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:58% 10%;transition:opacity .85s}
-#art img+img{opacity:0}
-.village #art img+img{opacity:1}
+#mountains,#mountains canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mountains{opacity:0;transition:opacity .6s;background:#081730}
+#mountains canvas:last-child{mix-blend-mode:screen}
+.village #mountains{opacity:1}
+.village #art img{opacity:0}
+.village #lantern{left:var(--lamp-x,74%)!important;top:var(--lamp-y,70%)!important;width:12%}
+.village #starlight{width:12%}
+#landscape{touch-action:pan-y}
+body.picture{touch-action:pan-y}
+#art i:after{content:"";position:absolute;inset:-55%;background:radial-gradient(closest-side,#fffbd7 2%,#ffd772bc 16%,#ffb22255 41%,transparent 99%);opacity:0}
+#art i.lit:after{animation:flare 1.65s both}
+@keyframes flare{0%{opacity:0;transform:scale(.3)}15%{opacity:1}50%{opacity:.68}100%{opacity:0;transform:scale(1.33)}}
+#art i.lit{animation:none;opacity:1}
+body.village #art{max-width:100vw}
+body.village:not(.picture) #landscape:after{background:linear-gradient(90deg,#06142bfc 0%,#071831ef 19%,#071733a6 38%,#07173318 56%,transparent 66%),linear-gradient(0deg,#040f24cc,transparent 23%)}
 #landscape:after{content:"";background:linear-gradient(90deg,#06142bf7 0%,#071831e8 20%,#071733a6 37%,#07173336 53%,transparent 66%),linear-gradient(0deg,#040f24cc,transparent 23%,transparent 82%,#02091e77)}
 #starlight,#lantern{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;width:13%;background:radial-gradient(closest-side,#fffbd1ba,#ffc24a51 33%,transparent);mix-blend-mode:screen;animation:glow 3.2s ease-in-out infinite alternate}
 #lantern{width:18%;animation-duration:1.9s;opacity:.5}
@@ -159,3 +172,11 @@ body.picture header{background:none}
  .village #art{width:min(87vw,160vh)}
 }
 @media(max-width:425px){#themes svg{display:none}}
+
+@media(max-width:860px) and (min-height:521px), (max-width:860px) and (orientation:portrait){
+ body.village:not(.picture) #landscape:after{background:linear-gradient(0deg,var(--navy),transparent 16%,transparent 91%,var(--navy))}
+}
+@media(min-width:861px) and (max-aspect-ratio:5/4){
+ body.village:not(.picture) #art{height:82vw;top:8%}
+}
+body.picture.village #art{width:min(100vw,150dvh);height:min(66.6667vw,100dvh)}

@@ -42,7 +42,7 @@ export function winter(canvas,initialPause){
     scene.add(spark);spark.visible=false;
     return spark;
   });
-  let w,h,focal,time=0,last=0,frame,paused,flight;
+  let w,h,focal,time=0,last=0,frame,paused,flight,gust;
   function fit(){
     w=innerWidth;h=innerHeight;focal=h/(2*Math.tan(26*Math.PI/180));
     camera.aspect=w/h;
@@ -84,8 +84,12 @@ export function winter(canvas,initialPause){
     last=now;
     for(let i=0;i<geo.drawRange.count;i++){
       const [x,y,a,b]=seeds[i],z=290+a*1050;
-      const dx=((x*(w+100)+time*7+Math.sin(time*.6+b*17)*20)%(w+100))-50-w/2;
-      const dy=h/2+12-(y*(h+24)+time*(12+16*b)*600/z)%(h+24);
+      let dx=((x*(w+100)+time*7+Math.sin(time*.6+b*17)*20)%(w+100))-50-w/2;
+      let dy=h/2+12-(y*(h+24)+time*(12+16*b)*600/z)%(h+24);
+      if(gust){
+        const [px,py]=gust(dx+w/2,h/2-dy,now,1-a);
+        dx=px-w/2;dy=h/2-py;
+      }
       positions.setXYZ(i,dx*z/focal,dy*z/focal,-z);
     }
     positions.needsUpdate=true;
@@ -99,7 +103,7 @@ export function winter(canvas,initialPause){
     if(!paused)frame=requestAnimationFrame(tick);
   }
   pause(initialPause);
-  return {pause,fly(from,to){
+  return {pause,wind(fn){gust=fn},fly(from,to){
     if(paused)return;
     flight={start:performance.now(),x:from.left+from.width/2,y:from.top+from.height/2,u:to.left+to.width/2,v:to.top+to.height*.45};
     gold.visible=true;

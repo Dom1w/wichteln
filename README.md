@@ -11,12 +11,12 @@ Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optio
 Komma, Zeilenumbruch und Semikolon lassen sich mischen.
 
 ```text
-Anna + Franz
+Anna K. + Franz F
 Lisa, Max
-Anna + Lisa
+Anna K + Lisa
 ```
 
-Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Paare müssen nicht zusätzlich als einzelne Namen angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
+Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Paare müssen nicht zusätzlich als einzelne Namen angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
 
 ## Entwicklung
 
@@ -27,4 +27,4 @@ Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Paare müssen nicht
 
 ## Gestaltung
 
-Zwei KI-generierte Adventsmotive, WebGL-Schnee und ein animierter, facettierter Stern. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).
+Die Holzkrippe ist ein KI-generiertes Bild. Das Alpendorf entsteht aus 3D-Geometrie mit Three.js, prozeduralem Himmel und Licht. Ohne WebGL zeichnet ein Software-Renderer dieselben Dreiecke. Tippen lässt Stern und Laterne leuchten. Streichen bewegt Schnee und Kamera. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).

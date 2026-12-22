@@ -1,9 +1,10 @@
 export const clean = s => s.normalize('NFC').trim().replace(/\s+/gu,' ');
-export const key = s => clean(s).toLocaleLowerCase('de');
+// Keep display names intact. Match dotted and plain initials in both forms.
+export const key = s => clean(s).replace(/\s*\.\s*/gu,' ').trim().toLocaleLowerCase('de');
 export function validate(names) {
   if (!Array.isArray(names) || names.length<2 || names.length>40)
     throw Error('Bitte gib 2 bis 40 Namen ein.');
-  if (names.some(s=>typeof s!=='string' || !s || s!==clean(s) || s.length>32 || /[\p{Cc}\p{Cf}]/u.test(s)))
+  if (names.some(s=>typeof s!=='string' || !key(s) || s!==clean(s) || s.length>32 || /[\p{Cc}\p{Cf}]/u.test(s)))
     throw Error('Verwende kurze Namen mit bis zu 32 Zeichen ohne Steuerzeichen.');
   if (new Set(names.map(key)).size!==names.length)
     throw Error('Die Namen müssen eindeutig sein. Probiere etwa „Anna M.“ und „Anna K.“.');
