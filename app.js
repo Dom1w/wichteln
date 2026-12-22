@@ -91,7 +91,13 @@ window.addEventListener('pagehide',()=>{
 });
 route();
 $('brand').onclick=()=>show('home');
-$('start').onclick=()=>show('people');
+$('start').onclick=()=>{
+  // Start fresh even when the browser restored previous form values.
+  // Going back from the exclusions step keeps the list for editing.
+  $('namesForm').reset();
+  show('people');
+  renderEntries();
+};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 for(const [id,title] of [['help','So funktioniert’s'],['privacy','Datenschutz']]){
   $(id).onclick=()=>{
@@ -100,44 +106,45 @@ for(const [id,title] of [['help','So funktioniert’s'],['privacy','Datenschutz'
     $('details').showModal();
   };
 }
-// Keep the native textarea for selection, undo, IME and mobile keyboards.
-// A non-interactive layer follows its line wrapping and scroll position.
-const input=$('names'),frames=$('frames'),preview=$('groupPreview');
+// One editable line per entry. The layer behind the native textarea
+// draws borders and numbers only, following wrapping and scrolling.
+const input=$('names'),frames=$('frames');
 function alignFrames(){
   frames.style.width=input.clientWidth+'px';
   frames.style.transform='translateY('+(-input.scrollTop)+'px)';
 }
-function renderGroups(){
+function normalizeEntries(){
   const text=input.value;
-  // Several entries on the same line need separate, unambiguous labels.
-  const mixed=/[,;]/.test(text);
-  frames.replaceChildren();
-  preview.replaceChildren();
-  let count=0;
-  if(text.includes('+')){
-    const nodes=document.createDocumentFragment();
-    for(const entry of text.split(mixed?/[\n,;]/:/\n/)){
-      const members=entry.split('+').map(key);
-      if(!members.at(-1))members.pop();
-      const complete=members.length>1 && members.every(Boolean) &&
-        new Set(members).size===members.length;
-      if(mixed && !complete)continue;
-      const line=document.createElement('div');
-      line.textContent=mixed?entry.trim().replace(/\+$/,''):entry;
-      if(complete)line.dataset.number=++count;
-      nodes.append(line);
-    }
-    (mixed?preview:frames).append(nodes);
+  if(!/[,;]/.test(text))return;
+  const {selectionStart:start,selectionEnd:end,selectionDirection:direction}=input;
+  const lines=s=>s.replace(/[,;][ \t]*/g,'\n');
+  const at=i=>lines(text.slice(0,i)).length;
+  input.value=lines(text);
+  input.setSelectionRange(at(start),at(end),direction);
+  if(end===text.length)input.scrollTop=input.scrollHeight;
+}
+function renderEntries(){
+  const nodes=document.createDocumentFragment();
+  let number=0;
+  for(const entry of input.value.split('\n')){
+    const line=document.createElement('div');
+    line.textContent=entry;
+    if(entry.trim())line.dataset.number=++number;
+    nodes.append(line);
   }
-  preview.hidden=!mixed || count===0;
-  const label=count===0?'':count===1?'1 Gruppe':count+' Gruppen';
-  if($('groupCount').textContent!==label)$('groupCount').textContent=label;
+  frames.replaceChildren(nodes);
   alignFrames();
 }
+function editEntries(event){
+  resetMessages();
+  if(!event.isComposing)normalizeEntries();
+  renderEntries();
+}
 input.addEventListener('scroll',alignFrames,{passive:true});
-input.addEventListener('input',()=>{resetMessages();renderGroups()});
+input.addEventListener('input',editEntries);
+input.addEventListener('compositionend',editEntries);
 new ResizeObserver(alignFrames).observe(input);
-window.addEventListener('pageshow',renderGroups);
+window.addEventListener('pageshow',renderEntries);
 $('namesForm').onsubmit=e=>{
   e.preventDefault();
   try {
@@ -156,7 +163,7 @@ $('namesForm').onsubmit=e=>{
 };
 function syncPairs(){
   input.value=asList(names,pairs,input.value);
-  renderGroups();
+  renderEntries();
   renderPairs();
 }
 function renderPairs(){
