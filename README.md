@@ -2,9 +2,21 @@
 
 [Wichtelrunde starten](https://dom1w.github.io/wichteln/)
 
-Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optional gegenseitige Ausschlüsse festlegen und einmal auslosen. Jede Person gibt ihren Namen ein und öffnet ihren Brief. Holzkrippe und Gemälde sind unabhängig vom Ergebnis umschaltbar.
+Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optional gegenseitige Ausschlüsse festlegen und einmal auslosen. Jede Person gibt ihren Namen ein und öffnet ihren Brief. Holzkrippe und Alpendorf sind unabhängig vom Ergebnis umschaltbar.
 
 **Für vertraute Gruppen.** Der Link enthält Namen und Zuordnung im URL-Fragment, unverschlüsselt und ohne Identitätsprüfung. Wer ihn hat, kann alle Ergebnisse lesen. Nur Spitznamen verwenden. Alte Links bleiben nach einer neuen Ziehung gültig.
+
+## Namensliste einfügen
+
+Komma, Zeilenumbruch und Semikolon lassen sich mischen.
+
+```text
+Anna + Franz
+Lisa, Max
+Anna + Lisa
+```
+
+Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Paare müssen nicht zusätzlich als einzelne Namen angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
 
 ## Entwicklung
 
@@ -15,4 +27,4 @@ Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optio
 
 ## Gestaltung
 
-Zwei KI-generierte Krippenszenen, WebGL-Schnee und ein animierter, facettierter Stern. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).
+Zwei KI-generierte Adventsmotive, WebGL-Schnee und ein animierter, facettierter Stern. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).

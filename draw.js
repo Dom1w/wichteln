@@ -64,3 +64,37 @@ export function decode(hash) {
       order.some((j,i)=>!Number.isInteger(j)||j<0||j>=names.length||i===j)) throw Error('Invalid draw');
   return {names,order};
 }
+
+// A pair introduces both names. A participant may appear in several pairs.
+export function parseList(text) {
+  const names=[],pairs=[],indices=new Map(),singles=new Set();
+  for(const entry of text.split(/[\r\n,;]+/).map(clean).filter(Boolean)){
+    const parts=entry.split('+').map(clean);
+    if(parts.length>2 || parts.some(s=>!s))
+      throw Error('Bitte gib pro Paar zwei Namen an, zum Beispiel Anna + Franz.');
+    const ids=parts.map(name=>{
+      const k=key(name);
+      if(!indices.has(k)){
+        indices.set(k,names.length);
+        names.push(name);
+      }
+      return indices.get(k);
+    });
+    const [a,b]=ids;
+    if(ids.length===1){
+      if(singles.has(a)) throw Error('Ein Name steht zweimal einzeln in der Liste. Verwende bei gleichen Namen einen Zusatz.');
+      singles.add(a);
+    }else{
+      if(a===b) throw Error('Bitte verbinde mit + zwei verschiedene Namen.');
+      if(!pairs.some(p=>p.includes(a)&&p.includes(b))) pairs.push(ids);
+    }
+  }
+  validate(names);
+  return {names,pairs};
+}
+
+export function asList(names,pairs){
+  const entries=pairs.map(([a,b])=>names[a]+' + '+names[b]);
+  const paired=new Set(pairs.flat());
+  return entries.concat(names.filter((_,i)=>!paired.has(i))).join('\n');
+}

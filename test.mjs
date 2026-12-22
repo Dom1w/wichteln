@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { draw, encode, decode, validate } from './draw.js';
+import { draw, encode, decode, validate, parseList, asList } from './draw.js';
 
 function possible(n, pairs, used = []) {
   const i = used.length;
@@ -32,3 +32,15 @@ assert.throws(() => decode('#v1.!'));
 assert.throws(() => decode(encode(names,[0,1,2,3])));
 assert.throws(() => decode(encode(names,[1,0,1,2])));
 console.log('Draw and link checks passed.');
+
+const sample={names:['Anna','Franz','Lisa','Max'],pairs:[[0,1]]};
+for(const input of ['Anna+Franz, Lisa, Max','Anna + Franz\nLisa\nMax','Anna + Franz, Lisa\r\nMax','Anna, Franz, Lisa, Max;Anna+Franz;FRANZ+anna']){
+  assert.deepEqual(parseList(input),sample);
+}
+assert.deepEqual(parseList(asList(sample.names,sample.pairs)),sample);
+assert.deepEqual(parseList('Anna+Franz, Lisa\n Max, Anna+Lisa').pairs,[[0,1],[0,2]]);
+assert.deepEqual(parseList('A,B\nC;D').names,['A','B','C','D']);
+for(const invalid of ['Anna+','+Max','A+B+C','A+a','A,a,B','A++B']){
+  assert.throws(()=>parseList(invalid));
+}
+console.log('Bulk input checks passed.');
