@@ -2,7 +2,7 @@
 
 [Wichtelrunde starten](https://wichteln.kettemer.net/)
 
-Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optional gegenseitige Ausschlüsse festlegen und einmal auslosen. Jede Person gibt ihren Namen ein und öffnet ihren Brief.
+Ein Gruppenlink für die ganze Runde. Trage 2 bis 40 eindeutige Namen ein, lege bei Bedarf fest, wer einander nicht ziehen darf, und lose einmal aus. Jede Person gibt ihren Namen ein und öffnet ihren Brief.
 
 **Für vertraute Gruppen.** Der Link enthält Namen und Zuordnung im URL-Fragment, unverschlüsselt und ohne Identitätsprüfung. Wer ihn hat, kann alle Ergebnisse lesen. Nur Spitznamen verwenden. Alte Links bleiben nach einer neuen Ziehung gültig.
 
@@ -17,13 +17,13 @@ Lukas
 Eva + Paul
 ```
 
-Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Steht in einer Zeile `A+B` und in der nächsten `B+C`, dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
+Das ergibt acht Personen und sieben Paare, die einander nicht ziehen dürfen. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Steht in einer Zeile `A+B` und in der nächsten `B+C`, dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Unter „Wichtelregeln“ kannst du vor der Ziehung Paare hinzufügen oder entfernen.
 
 ## Einladung teilen
 
-„Einladung kopieren“ und „Teilen“ verwenden denselben Text. Die Teilnehmerliste zeigt standardmäßig auch die Ausschlüsse mit `+`. Entferne das Häkchen vor dem Teilen, wenn die Gruppe nur die Namen sehen soll. Den Link allein kannst du im Linkfeld markieren.
+„Einladung kopieren“ und „Teilen“ verwenden denselben Text. Die Teilnehmerliste zeigt mit `+`, wer einander nicht ziehen darf. Den Link allein kannst du im Linkfeld markieren.
 
-Für eine neue Runde kannst du die komplette Einladung ins Namensfeld einfügen. Die App übernimmt die Teilnehmerliste mit den sichtbaren Ausschlüssen. Danach kannst du die Liste ändern und neu auslosen. Der alte Link bleibt gültig.
+Für eine neue Runde kannst du die komplette Einladung ins Namensfeld einfügen. Die App übernimmt die Namen und alle mit `+` verbundenen Gruppen. Danach kannst du die Liste ändern und neu auslosen. Der alte Link bleibt gültig.
 
 ## Entwicklung
 

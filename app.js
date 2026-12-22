@@ -95,7 +95,6 @@ $('start').onclick=()=>{
   // Start fresh even when the browser restored previous form values.
   // Going back from the exclusions step keeps the list for editing.
   $('namesForm').reset();
-  $('includePairs').checked=true;
   show('people');
   renderEntries();
 };
@@ -175,11 +174,11 @@ function syncPairs(){
 }
 function renderPairs(){
   resetMessages();
-  $('count').textContent=names.length+' Personen · '+pairs.length+(pairs.length===1?' Ausschluss':' Ausschlüsse');
+  $('count').textContent=names.length+' Personen · '+pairs.length+(pairs.length===1?' Paar':' Paare');
   $('pairs').replaceChildren(...pairs.map(([a,b],i)=>{
     const chip=document.createElement('button');
     chip.textContent=names[a]+' ↔ '+names[b]+'  ×';
-    chip.setAttribute('aria-label','Ausschluss für '+names[a]+' und '+names[b]+' entfernen');
+    chip.setAttribute('aria-label','Paar '+names[a]+' und '+names[b]+' entfernen');
     chip.onclick=()=>{pairs.splice(i,1);syncPairs()};
     return chip;
   }));
@@ -188,18 +187,17 @@ $('pairForm').onsubmit=e=>{
   e.preventDefault();
   const a=+$('first').value,b=+$('second').value;
   if(a===b) return $('error').textContent='Niemand zieht sich selbst. Wähle zwei verschiedene Namen.';
-  if(pairs.some(pair=>pair.includes(a)&&pair.includes(b))) return $('error').textContent='Dieses Paar ist bereits ausgeschlossen.';
+  if(pairs.some(pair=>pair.includes(a)&&pair.includes(b))) return $('error').textContent='Dieses Paar steht schon auf der Liste.';
   pairs.push([a,b]);syncPairs();
   $('pairForm').reset();
   $('pairs').scrollTop=$('pairs').scrollHeight;
 };
 $('draw').onclick=()=>{
   const order=draw(names.length,pairs);
-  if(!order) return $('error').textContent='So geht die Ziehung nicht auf. Eine Familie darf höchstens die Hälfte der Runde ausmachen. Füge weitere Personen hinzu oder entferne Ausschlüsse.';
+  if(!order) return $('error').textContent='So geht die Ziehung nicht auf. Eine Familie darf höchstens die Hälfte der Runde ausmachen. Füge weitere Personen hinzu oder entferne ein Paar aus der Liste.';
   const hash=encode(names,order);
   $('url').value=location.origin+location.pathname+hash;
   group=decode(hash);
-  $('includeLabel').hidden=!pairs.length;
   resetCopy();
   $('send').hidden=!navigator.share;
   show('share');
@@ -210,9 +208,8 @@ function resetCopy(){
   $('manualCopy').value='';
   $('copyStatus').textContent='';
 }
-$('includePairs').onchange=resetCopy;
 function invitationText(){
-  return invitation(names,$('includePairs').checked?pairs:[],input.value,$('url').value);
+  return invitation(names,pairs,input.value,$('url').value);
 }
 $('copy').onclick=async()=>{
   resetCopy();

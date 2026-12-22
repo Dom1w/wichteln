@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Das Jesuskind in einer goldenen Krippe unter dem Stern von Bethlehem">
   <link rel="icon" href="star.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="script.woff2">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script type="module" src="app.js?v=10"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script type="module" src="app.js?v=11"></script>
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
@@ -65,17 +65,18 @@
         </form>
       </section>
       <section id="rules" hidden>
-        <h2>Ausschlüsse</h2>
+        <h2>Wichtelregeln</h2>
         <p id="count" role="status"></p>
-        <div id="pairs" role="group" aria-label="Bestehende Ausschlüsse"></div>
+        <p id="pairHint">Wer darf einander nicht ziehen?</p>
+        <div id="pairs" role="group" aria-labelledby="pairHint"></div>
         <form id="pairForm">
           <fieldset>
-            <legend>Ausschluss hinzufügen</legend>
+            <legend>Paar hinzufügen</legend>
             <div class="pairInput">
               <select id="first" aria-label="Erste Person" required></select>
               <span aria-hidden="true">↔</span>
               <select id="second" aria-label="Zweite Person" required></select>
-              <button aria-label="Paar ausschließen">+</button>
+              <button aria-label="Paar hinzufügen">+</button>
             </div>
           </fieldset>
         </form>
@@ -83,9 +84,8 @@
       </section>
       <section id="share" hidden>
         <h2>Es ist ausgelost!</h2>
-        <p>Die Einladung enthält alle Namen und den Gruppenlink.</p>
+        <p>Die Einladung enthält die Namensliste und den Gruppenlink.</p>
         <input id="url" aria-label="Gruppenlink" readonly>
-        <label id="includeLabel"><input type="checkbox" id="includePairs" autocomplete="off" checked> Ausschlüsse mit + teilen</label>
         <div class="row"><button id="copy" class="primary">Einladung kopieren</button><button id="send">Teilen</button></div>
         <div id="copyStatus" role="status"></div>
         <textarea id="manualCopy" aria-label="Einladung zum Kopieren" rows="6" readonly hidden></textarea>
@@ -136,7 +136,7 @@
       <p>Das funktioniert auf Vertrauensbasis. Mit dem Link lassen sich alle Briefe lesen.</p>
     </div>
     <div id="data">
-      <p>Die Auslosung läuft in deinem Browser. Namen und Zuordnungen stehen codiert, unverschlüsselt im Link hinter dem #. Die Einladung enthält die Namen und standardmäßig auch die Ausschlüsse. Du kannst die Ausschlüsse vor dem Teilen abwählen. Teile den Link nur mit deiner Gruppe und nutze am besten Spitznamen.</p>
+      <p>Die Auslosung läuft in deinem Browser. Namen und Zuordnungen stehen codiert, unverschlüsselt im Link hinter dem #. In der Einladung sehen alle, wer mit + verbunden ist und einander nicht ziehen darf. Teile den Link nur mit deiner Gruppe und nutze am besten Spitznamen.</p>
       <p>Beim Laden der Seite erhält GitHub Pages technische Zugriffsdaten wie deine IP-Adresse. Der Browser überträgt den Teil nach dem # dabei nicht. Der vollständige Link kann im Verlauf und in Messengern gespeichert sein.</p>
       <p>Die App verwendet keine Werbung und keine Analysedienste.</p>
       <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">Datenschutzerklärung von GitHub</a>
