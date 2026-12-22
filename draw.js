@@ -1,0 +1,66 @@
+export const clean = s => s.normalize('NFC').trim().replace(/\s+/gu,' ');
+export const key = s => clean(s).toLocaleLowerCase('de');
+export function validate(names) {
+  if (!Array.isArray(names) || names.length<2 || names.length>40)
+    throw Error('Bitte gib 2 bis 40 Namen ein.');
+  if (names.some(s=>typeof s!=='string' || !s || s!==clean(s) || s.length>32 || /[\p{Cc}\p{Cf}]/u.test(s)))
+    throw Error('Verwende kurze Namen mit bis zu 32 Zeichen ohne Steuerzeichen.');
+  if (new Set(names.map(key)).size!==names.length)
+    throw Error('Die Namen müssen eindeutig sein. Probiere etwa „Anna M.“ und „Anna K.“.');
+}
+
+function shuffle(items) {
+  const values=crypto.getRandomValues(new Uint32Array(items.length));
+  for (let i=items.length-1;i>0;i--) {
+    const j=Math.floor(values[i]/2**32*(i+1));
+    [items[i],items[j]]=[items[j],items[i]];
+  }
+  return items;
+}
+
+export function draw(n,pairs) {
+  const ids=Array.from({length:n},(_,i)=>i);
+  const allowed=ids.map(i=>new Set(ids.filter(j=>j!==i)));
+  for (const [a,b] of pairs) {
+    allowed[a].delete(b);
+    allowed[b].delete(a);
+  }
+  // Prefer random permutations. For tight constraints, find augmenting
+  // paths to guarantee a solution if one exists, with bounded runtime.
+  for(let trial=0;trial<64;trial++){
+    const order=shuffle(ids.slice());
+    if(order.every((j,i)=>allowed[i].has(j))) return order;
+  }
+  const choices=allowed.map(set=>shuffle([...set]));
+  const giver=ids.map(()=>-1);
+  function assign(i,seen) {
+    for(const j of choices[i]) {
+      if(seen.has(j)) continue;
+      seen.add(j);
+      if(giver[j]===-1 || assign(giver[j],seen)) {
+        giver[j]=i;
+        return true;
+      }
+    }
+    return false;
+  }
+  if(!shuffle(ids).every(i=>assign(i,new Set()))) return null;
+  const order=[];
+  giver.forEach((i,j)=>order[i]=j);
+  return order;
+}
+
+export function encode(names,order) {
+  const bytes=new TextEncoder().encode(JSON.stringify([names,order]));
+  return '#v1.'+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+
+export function decode(hash) {
+  if(hash.length>10000 || !/^#v1\.[a-zA-Z0-9_-]+$/.test(hash)) throw Error('Invalid link');
+  const bytes=Uint8Array.from(atob(hash.slice(4).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+  const [names,order]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  validate(names);
+  if (!Array.isArray(order) || order.length!==names.length || new Set(order).size!==names.length ||
+      order.some((j,i)=>!Number.isInteger(j)||j<0||j>=names.length||i===j)) throw Error('Invalid draw');
+  return {names,order};
+}

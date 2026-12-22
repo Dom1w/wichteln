@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091834">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Eine Wichtelrunde für Familie und Freunde. Namen eintragen, auslosen und einen gemeinsamen Link teilen. Ohne Anmeldung.">
+  <title>Christkindlziehen · Wichteln im Advent</title>
+  <link rel="icon" href="star.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="script.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 5-2 10 5l2 3Zm0 0c11 0 7-10 2-3l-2 3Z"/></symbol>
+    <symbol id="tree" viewBox="0 0 24 24"><path d="M12 2 6 10h3l-5 5h4l-5 4h18l-5-4h4l-5-5h3ZM12 19v3"/></symbol>
+    <symbol id="paint" viewBox="0 0 24 24"><path d="M9 14C12 9 20 1 22 2s-6 12-10 14M10 14c-6-2-4 6-8 7 11 2 12-5 8-7Z"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17v.2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path class="off" d="M8 5v14M16 5v14" stroke-width="3"/><path class="on" d="m7 4 12 8-12 8Z"/></symbol>
+  </svg>
+  <div id="landscape" aria-hidden="true">
+    <div id="art">
+      <img src="holzkrippe.webp" alt="" fetchpriority="high">
+      <img src="gemaelde.webp" alt="" fetchpriority="low">
+      <i id="starlight"></i><i id="lantern"></i>
+    </div>
+  </div>
+  <canvas aria-hidden="true" id="snow"></canvas>
+  <header>
+    <button id="brand" aria-label="Zur Startseite"><img src="star.svg" alt="">Wichteln</button>
+    <div id="themes" role="group" aria-label="Bildstil">
+      <button id="wood" aria-pressed="true"><svg><use href="#tree"/></svg>Holzkrippe</button>
+      <button id="oil" aria-pressed="false"><svg><use href="#paint"/></svg>Gemälde</button>
+    </div>
+    <button id="sound" class="round" aria-label="Glockenspiel" title="Glockenspiel" aria-pressed="false"><svg><use href="#speaker"/></svg></button>
+  </header>
+  <main>
+    <div id="content">
+      <div class="ornament" aria-hidden="true"><span>✦</span><img src="star.svg" alt=""><span>✦</span></div>
+      <section id="home">
+        <h1>Christkindlziehen</h1>
+        <p>Wer beschenkt wen? Lost eure Wichtelrunde aus<br class="wide"> und teilt einen Link mit Familie und Freunden.</p>
+        <button id="start" class="primary"><svg><use href="#gift"/></svg>Wichtelrunde starten</button>
+        <button id="help"><svg><use href="#info"/></svg>So funktioniert’s</button>
+        <noscript>Bitte aktiviere JavaScript für die Auslosung.</noscript>
+      </section>
+      <section id="people" hidden>
+        <h2>Wer ist dabei?</h2>
+        <p>Ein Name pro Zeile oder mit Komma getrennt.</p>
+        <form id="namesForm">
+          <textarea id="names" rows="5" maxlength="1600" placeholder="Anna&#10;Lukas&#10;Maria" aria-label="Namen der Teilnehmenden" required></textarea>
+          <div class="row"><button type="button" data-go="home">Zurück</button><button class="primary">Weiter <svg><use href="#arrow"/></svg></button></div>
+        </form>
+      </section>
+      <section id="rules" hidden>
+        <h2>Ausschlüsse</h2>
+        <p id="count"></p>
+        <p>Wer soll sich gegenseitig nicht ziehen?</p>
+        <form id="pairForm"><select id="first" aria-label="Erste Person"></select><span>↔</span><select id="second" aria-label="Zweite Person"></select><button aria-label="Paar ausschließen">+</button></form>
+        <div id="pairs"></div>
+        <div class="row"><button data-go="people">Zurück</button><button id="draw" class="primary"><svg><use href="#gift"/></svg>Auslosen</button></div>
+      </section>
+      <section id="share" hidden>
+        <h2>Es ist ausgelost!</h2>
+        <p>Schick diesen Link an alle, die mitmachen.</p>
+        <input id="url" aria-label="Gruppenlink" readonly>
+        <div class="row"><button id="copy" class="primary">Link kopieren</button><button id="send">Teilen</button></div>
+        <p class="note">Nur für eure Gruppe. Wer den Link hat, kann mit einem beliebigen Namen auch fremde Ergebnisse öffnen. Eine neue Ziehung lässt alte Links gültig.</p>
+        <button id="own">Meinen Brief öffnen <svg><use href="#arrow"/></svg></button>
+        <button data-go="rules">Zurück</button>
+      </section>
+      <section id="open" hidden>
+        <h2>Ein Brief für dich</h2>
+        <p>Gib deinen Namen ein und erfahre, wen du in diesem Jahr beschenkst.</p>
+        <form id="letterForm">
+          <input id="person" placeholder="Dein Name" aria-label="Dein Name" required maxlength="80" autocomplete="off">
+          <button class="primary"><svg><use href="#mail"/></svg>Brief öffnen</button>
+        </form>
+        <button id="backLink" hidden>Zurück zum Gruppenlink</button>
+      </section>
+      <section id="result" hidden>
+        <div class="paper">
+          <div class="seal">✦</div>
+          <p>Du bist das Christkindl für</p>
+          <h2 id="receiver"></h2>
+          <div>Frohe Weihnachten!</div>
+        </div>
+        <button id="hide">Brief schließen</button>
+      </section>
+      <section id="invalid" hidden>
+        <h2>Unvollständiger Link</h2>
+        <p>Bitte lass dir den ganzen Gruppenlink nochmals schicken.</p>
+        <button class="primary" data-go="home">Zur Startseite</button>
+      </section>
+      <div role="alert" id="error"></div>
+      <div role="status" id="status"></div>
+    </div>
+  </main>
+  <footer>
+    <button id="privacy">Datenschutz</button>
+    <button class="round" id="view" aria-label="Ganzes Bild ansehen" title="Ganzes Bild ansehen" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="on" d="M5 5l14 14m0-14L5 19"/></svg></button>
+    <button class="round" id="motion" title="Animation pausieren" aria-label="Animation pausieren" aria-pressed="false"><svg><use href="#pause"/></svg></button>
+  </footer>
+  <dialog id="details" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <div id="guide">
+      <ol>
+        <li>Trage alle Namen ein. Verwende bei gleichen Vornamen einen Zusatz wie „Anna M.“.</li>
+        <li>Lege auf Wunsch Paare fest, die sich gegenseitig nicht beschenken sollen. Niemand zieht sich selbst.</li>
+        <li>Lose einmal aus und teile den Gruppenlink. Jeder öffnet damit seinen Brief über den eigenen Namen.</li>
+      </ol>
+      <p>Das funktioniert auf Vertrauensbasis. Mit dem Link lassen sich alle Briefe lesen.</p>
+    </div>
+    <div id="data">
+      <p>Die Auslosung läuft in deinem Browser. Namen und Zuordnungen stehen codiert, unverschlüsselt im Link hinter dem #. Ausschlüsse bleiben bei dir. Teile den Link nur mit deiner Gruppe und nutze am besten Spitznamen.</p>
+      <p>Beim Laden der Seite erhält GitHub Pages technische Zugriffsdaten wie deine IP-Adresse. Der Browser überträgt den Teil nach dem # dabei nicht. Der vollständige Link kann im Verlauf und in Messengern gespeichert sein.</p>
+      <p>Nur der zuletzt gewählte Bildstil wird von dieser App dauerhaft im Browser gespeichert. Keine Werbung und keine Analysedienste.</p>
+      <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noreferrer">Datenschutzerklärung von GitHub</a>
+    </div>
+    <form method="dialog"><button class="primary">Schließen</button></form>
+  </dialog>
+</body>
+</html>
