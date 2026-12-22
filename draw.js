@@ -103,8 +103,26 @@ export function parseList(text) {
   return {names,pairs};
 }
 
-export function asList(names,pairs){
-  const entries=pairs.map(([a,b])=>names[a]+' + '+names[b]);
-  const paired=new Set(pairs.flat());
-  return entries.concat(names.filter((_,i)=>!paired.has(i))).join('\n');
+// Preserve intact groups when editing individual exclusions. Only split
+// groups affected by a removal, keeping all remaining edges exactly once.
+export function asList(names,pairs,previous=''){
+  const indices=new Map(names.map((name,i)=>[key(name),i]));
+  const edge=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+  const excluded=new Set(pairs.map(([a,b])=>edge(a,b)));
+  const covered=new Set(), listed=new Set(), entries=[];
+  for(const entry of previous.split(/[\r\n,;]+/).filter(s=>s.trim())){
+    const ids=entry.split('+').map(name=>indices.get(key(name)));
+    if(ids.some(id=>id===undefined))continue;
+    const edges=ids.flatMap((a,i)=>ids.slice(i+1).map(b=>edge(a,b)));
+    if(edges.every(e=>excluded.has(e)) && (!edges.length || edges.some(e=>!covered.has(e)))){
+      entries.push(ids.map(i=>names[i]).join(' + '));
+      ids.forEach(i=>listed.add(i));
+      edges.forEach(e=>covered.add(e));
+    }
+  }
+  for(const [a,b] of pairs){
+    if(!covered.has(edge(a,b)))entries.push(names[a]+' + '+names[b]);
+    listed.add(a).add(b);
+  }
+  return entries.concat(names.filter((_,i)=>!listed.has(i))).join('\n');
 }

@@ -1,4 +1,4 @@
-import {key,parseList,asList,draw,encode,decode} from './draw.js?v=6';
+import {key,parseList,asList,draw,encode,decode} from './draw.js?v=7';
 const $=id=>document.getElementById(id);
 const body=document.body;
 let names=[],pairs=[],group,scene,context,timeout;
@@ -100,6 +100,44 @@ for(const [id,title] of [['help','So funktioniert’s'],['privacy','Datenschutz'
     $('details').showModal();
   };
 }
+// Keep the native textarea for selection, undo, IME and mobile keyboards.
+// A non-interactive layer follows its line wrapping and scroll position.
+const input=$('names'),frames=$('frames'),preview=$('groupPreview');
+function alignFrames(){
+  frames.style.width=input.clientWidth+'px';
+  frames.style.transform='translateY('+(-input.scrollTop)+'px)';
+}
+function renderGroups(){
+  const text=input.value;
+  // Several entries on the same line need separate, unambiguous labels.
+  const mixed=/[,;]/.test(text);
+  frames.replaceChildren();
+  preview.replaceChildren();
+  let count=0;
+  if(text.includes('+')){
+    const nodes=document.createDocumentFragment();
+    for(const entry of text.split(mixed?/[\n,;]/:/\n/)){
+      const members=entry.split('+').map(key);
+      if(!members.at(-1))members.pop();
+      const complete=members.length>1 && members.every(Boolean) &&
+        new Set(members).size===members.length;
+      if(mixed && !complete)continue;
+      const line=document.createElement('div');
+      line.textContent=mixed?entry.trim().replace(/\+$/,''):entry;
+      if(complete)line.dataset.number=++count;
+      nodes.append(line);
+    }
+    (mixed?preview:frames).append(nodes);
+  }
+  preview.hidden=!mixed || count===0;
+  const label=count===0?'':count===1?'1 Gruppe':count+' Gruppen';
+  if($('groupCount').textContent!==label)$('groupCount').textContent=label;
+  alignFrames();
+}
+input.addEventListener('scroll',alignFrames,{passive:true});
+input.addEventListener('input',()=>{resetMessages();renderGroups()});
+new ResizeObserver(alignFrames).observe(input);
+window.addEventListener('pageshow',renderGroups);
 $('namesForm').onsubmit=e=>{
   e.preventDefault();
   try {
@@ -108,15 +146,17 @@ $('namesForm').onsubmit=e=>{
     $('error').textContent=err.message;
     return;
   }
-  for(const id of ['first','second']){
-    $(id).replaceChildren(...names.map((name,i)=>new Option(name,String(i))));
+  for(const [id,label] of [['first','Person 1'],['second','Person 2']]){
+    const placeholder=new Option(label,'',true,true);
+    placeholder.disabled=true;
+    $(id).replaceChildren(placeholder,...names.map((name,i)=>new Option(name,String(i))));
   }
-  $('second').selectedIndex=1;
   renderPairs();
   show('rules');
 };
 function syncPairs(){
-  $('names').value=asList(names,pairs);
+  input.value=asList(names,pairs,input.value);
+  renderGroups();
   renderPairs();
 }
 function renderPairs(){
@@ -136,6 +176,7 @@ $('pairForm').onsubmit=e=>{
   if(a===b) return $('error').textContent='Niemand zieht sich selbst. Wähle zwei verschiedene Namen.';
   if(pairs.some(pair=>pair.includes(a)&&pair.includes(b))) return $('error').textContent='Dieses Paar ist bereits ausgeschlossen.';
   pairs.push([a,b]);syncPairs();
+  $('pairForm').reset();
   $('pairs').scrollTop=$('pairs').scrollHeight;
 };
 $('draw').onclick=()=>{

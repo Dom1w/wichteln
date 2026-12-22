@@ -71,3 +71,18 @@ assert.equal(parseList(asList(mixed.names,mixed.pairs)).pairs.length,5);
 assert.throws(()=>parseList('Anna K + Max + anna k.'));
 assert.equal(parseList(Array.from({length:40},(_,i)=>String(i)).join('+')).pairs.length,780);
 console.log('Family exclusion checks passed.');
+
+const original='Maria\nLukas\nAnna K. + Franz F.\nEva + Paul + Lisa';
+const list=parseList(original);
+const extra=[...list.pairs,[0,1]];
+const edited=asList(list.names,extra,original);
+assert.equal(edited,original+'\nMaria + Lukas');
+assert.equal(asList(list.names,list.pairs,edited),original);
+const remaining=list.pairs.filter(([a,b])=>a!==4||b!==5);
+const removed=asList(list.names,remaining,original);
+assert.ok(removed.includes('Anna K. + Franz F.'));
+assert.equal(parseList(removed).names.length,7);
+assert.equal(parseList(removed).pairs.length,3);
+assert.ok(!removed.includes('Eva + Paul'));
+assert.equal(parseList(asList(mixed.names,mixed.pairs,'A+B+C, b + C + D, A + B, E, F')).pairs.length,5);
+console.log('Group editing checks passed.');

@@ -8,15 +8,16 @@ Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optio
 
 ## Namensliste einfügen
 
-Komma, Zeilenumbruch und Semikolon lassen sich mischen.
+Schreib jeden Namen in eine eigene Zeile. Verbinde die Namen von Personen, die einander nicht ziehen dürfen, in derselben Zeile mit `+`.
 
 ```text
 Anna K. + Franz F + Lisa + Max
-Maria, Lukas
+Maria
+Lukas
 Eva + Paul
 ```
 
-Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Bei `A+B, B+C` dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
+Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Steht in einer Zeile `A+B` und in der nächsten `B+C`, dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
 
 ## Entwicklung
 
@@ -27,4 +28,4 @@ Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Vie
 
 ## Gestaltung
 
-Die Holzkrippe und das Vorschaubild für Gruppenlinks sind KI-generiert. Ein Tippen auf das Jesuskind lässt ein goldenes Kreuz über der Krippe aufleuchten. Stern und Laterne reagieren auf Berührung. Streichen wirbelt den Schnee auf. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).
+Die Holzkrippe und das Vorschaubild für Gruppenlinks sind KI-generiert. Three.js r180, Great Vibes, Cormorant Garamond und DM Sans werden lokal ausgeliefert. Lizenztexte stehen in [NOTICE.txt](NOTICE.txt).

@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Das Jesuskind in einer goldenen Krippe unter dem Stern von Bethlehem">
   <link rel="icon" href="star.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="script.woff2">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script type="module" src="app.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script type="module" src="app.js?v=7"></script>
 </head>
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
@@ -55,18 +55,32 @@
       </section>
       <section id="people" hidden>
         <h2>Wer ist dabei?</h2>
-        <p>Trenne Namen mit Komma oder Zeilenumbruch. Verbinde Paare oder Familien mit <strong>+</strong>. Innerhalb der Gruppe zieht niemand ein anderes Mitglied.</p>
+        <p id="namesHint">Ein Name pro Zeile.<br>Mit <strong>+</strong> verbundene Personen dürfen einander nicht ziehen.</p>
         <form id="namesForm">
-          <textarea id="names" rows="5" maxlength="60000" placeholder="Anna K. + Franz F. + Lisa + Max&#10;Maria, Lukas&#10;Eva + Paul" aria-label="Namen der Teilnehmenden" required></textarea>
+          <div class="editor">
+            <div id="frames" aria-hidden="true"></div>
+            <textarea id="names" rows="5" maxlength="60000" placeholder="Maria&#10;Lukas&#10;Anna K. + Franz F.&#10;Eva + Paul + Lisa" aria-label="Namen der Teilnehmenden" aria-describedby="namesHint" required></textarea>
+            <div id="groupPreview" aria-hidden="true" hidden></div>
+          </div>
+          <output id="groupCount" for="names"></output>
           <div class="row"><button type="button" data-go="home">Zurück</button><button class="primary">Weiter <svg><use href="#arrow"/></svg></button></div>
         </form>
       </section>
       <section id="rules" hidden>
         <h2>Ausschlüsse</h2>
-        <p id="count"></p>
-        <p>Wer darf sich nicht gegenseitig ziehen?</p>
-        <form id="pairForm"><select id="first" aria-label="Erste Person"></select><span>↔</span><select id="second" aria-label="Zweite Person"></select><button aria-label="Paar ausschließen">+</button></form>
-        <div id="pairs"></div>
+        <p id="count" role="status"></p>
+        <div id="pairs" role="group" aria-label="Bestehende Ausschlüsse"></div>
+        <form id="pairForm">
+          <fieldset>
+            <legend>Ausschluss hinzufügen</legend>
+            <div class="pairInput">
+              <select id="first" aria-label="Erste Person" required></select>
+              <span aria-hidden="true">↔</span>
+              <select id="second" aria-label="Zweite Person" required></select>
+              <button aria-label="Paar ausschließen">+</button>
+            </div>
+          </fieldset>
+        </form>
         <div class="row"><button data-go="people">Zurück</button><button id="draw" class="primary"><svg><use href="#gift"/></svg>Auslosen</button></div>
       </section>
       <section id="share" hidden>
@@ -114,11 +128,10 @@
     <h2 id="heading"></h2>
     <div id="guide">
       <ol>
-        <li>Trenne Namen mit Komma oder Zeilenumbruch. Verwende bei gleichen Vornamen einen Zusatz wie „Anna M.“.</li>
+        <li>Schreib jeden Namen in eine eigene Zeile. Verwende bei gleichen Vornamen einen Zusatz wie „Anna M.“.</li>
         <li>Mit <strong>Anna + Franz + Lisa</strong> nimmst du alle drei auf. Sie können nur Personen außerhalb ihrer Gruppe ziehen. Eine Viererfamilie braucht mindestens vier weitere Mitspieler. Niemand zieht sich selbst.</li>
         <li>Lose einmal aus und teile den Gruppenlink. Jeder öffnet damit seinen Brief über den eigenen Namen.</li>
       </ol>
-      <p>Tippe auf das Jesuskind, um ein leuchtendes Kreuz zu sehen. Auch Stern und Laterne leuchten bei Berührung auf. Mit einer Wischbewegung wirbelst du den Schnee auf.</p>
       <p>Das funktioniert auf Vertrauensbasis. Mit dem Link lassen sich alle Briefe lesen.</p>
     </div>
     <div id="data">

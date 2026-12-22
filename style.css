@@ -20,7 +20,7 @@ body.picture{touch-action:pan-y}
 #lantern{width:18%;animation-duration:1.9s;opacity:.5}
 @keyframes glow{0%{filter:opacity(.2)}100%{filter:opacity(1)}}
 #snow{width:100%;height:100%;z-index:-1}
-header,footer,.row,#pairForm,.ornament{display:flex;align-items:center}
+header,footer,.row,.pairInput,.ornament{display:flex;align-items:center}
 header,footer{padding:clamp(20px,4vh,44px) 4.5vw;gap:14px;justify-content:space-between}
 button,textarea,select,input{font:inherit;color:inherit}
 button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:550;transition:.24s}
@@ -60,11 +60,22 @@ textarea{resize:vertical;display:block}
 ::placeholder{color:#c3cddc}
 select{padding:12px 6px}
 .row{margin-top:22px;gap:10px;justify-content:space-between}
-#pairForm{gap:9px}
-#pairForm button{font-size:25px;line-height:1;padding:0;min-width:44px;border-radius:50%;background:#ffe5a924;color:var(--gold)}
-#count{font-size:14px;color:var(--gold);margin-bottom:0}
-#pairs{max-height:24vh;overflow:auto}
-#pairs button{min-height:38px;overflow-wrap:anywhere;max-width:100%;margin:7px 4px 0;border:1px solid var(--line);border-radius:22px;background:#081730ce}
+#count{font-size:15px;color:var(--gold);margin:0 auto 12px}
+#pairs{max-height:24vh;overflow:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:5px}
+#pairs:empty{display:none}
+#pairs button{min-height:38px;overflow-wrap:anywhere;max-width:100%;border:1px solid var(--line);border-radius:22px;background:#081730ce}
+#pairs button:hover{border-color:var(--gold)}
+#pairForm fieldset{margin:18px 0 0;padding:8px 12px 14px;min-width:0;border:1px solid #e8bd70;border-radius:17px;background:linear-gradient(115deg,#182842ed,#09172cef);box-shadow:inset 0 0 22px #ffc4570a}
+#pairForm legend{padding:0 10px;color:var(--gold);font-weight:600;font-size:15px}
+.pairInput{gap:8px;color:var(--gold)}
+.pairInput select{flex:1;color:var(--pale);text-overflow:ellipsis;border-radius:10px}
+.pairInput select:invalid{color:#c3cddc}
+.pairInput button{font-size:27px;line-height:1;padding:0 0 2px;min-width:44px;border-radius:50%;background:linear-gradient(120deg,#ffe9b6,#f3c677);color:var(--navy)}
+.pairInput button:hover{background:#ffedc5}
+@media(max-width:365px),(max-width:680px) and (orientation:landscape){
+ .pairInput{gap:4px}#pairForm fieldset{padding:7px}
+ .pairInput select{padding-inline:3px;font-size:16px}
+}
 #letterForm button,dialog button{margin-top:22px}
 #share .row{justify-content:center}
 .note,#error,#status{font-size:14px;line-height:1.55;margin:20px auto 0}
@@ -149,7 +160,21 @@ body.picture header{background:none}
 
 #people strong{color:var(--gold);white-space:nowrap}
 #people p{font-size:16px;margin-bottom:16px}
-#names{font-size:16px}
+.editor{position:relative;overflow:hidden;background:#071731ed;border:1px solid #c8d8ef55;border-radius:14px;text-align:left;text-shadow:none}
+.editor:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px #ffdf9c30}
+#names,#frames{font:400 16px/38px DM,sans-serif;letter-spacing:normal;padding:8px 17px 8px 46px;white-space:pre-wrap;overflow-wrap:break-word}
+#names{position:relative;background:transparent;border:none;outline:none;min-height:130px;max-height:55vh}
+#frames{position:absolute;top:0;left:0;pointer-events:none;color:transparent}
+#frames>div{position:relative;min-height:38px}
+#frames [data-number]:before,#groupPreview>div{border:1px solid #eec37291;border-radius:10px;background:#eeb85112}
+#frames [data-number]:before{content:"";position:absolute;inset:2px -9px 2px -38px}
+.editor [data-number]:after{content:attr(data-number);position:absolute;top:8px;left:-32px;min-width:22px;padding:0 2px;box-sizing:border-box;border-radius:16px;color:#0a1a33;background:var(--gold);font:bold 12px/22px DM,sans-serif;text-align:center}
+#groupPreview{position:relative;max-height:140px;overflow:auto;padding:8px;border-top:1px solid var(--line);display:grid;gap:5px}
+#groupPreview>div{position:relative;padding:6px 8px 6px 38px;overflow-wrap:anywhere}
+#groupPreview [data-number]:after{left:7px;top:7px}
+#groupCount{display:block;color:var(--gold);font-size:14px;text-align:right;margin-top:6px}
+#groupCount:empty{display:none}
+#groupCount:not(:empty)+.row{margin-top:5px}
 
 /* Warm light follows the child. Keep the cross above the face. */
 #manger{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
