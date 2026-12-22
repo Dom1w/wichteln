@@ -11,12 +11,12 @@ Ein Gruppenlink für die ganze Runde. 2 bis 40 eindeutige Namen eintragen, optio
 Komma, Zeilenumbruch und Semikolon lassen sich mischen.
 
 ```text
-Anna K. + Franz F
-Lisa, Max
-Anna K + Lisa
+Anna K. + Franz F + Lisa + Max
+Maria, Lukas
+Eva + Paul
 ```
 
-Das ergibt vier Personen und zwei gegenseitige Ausschlüsse. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Paare müssen nicht zusätzlich als einzelne Namen angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
+Das ergibt acht Personen und sieben gegenseitige Ausschlüsse. Innerhalb der Viererfamilie darf niemand jemand anderen aus der Familie ziehen. Für Eva und Paul gilt das Gleiche. Gruppen dürfen sich überschneiden. Bei `A+B, B+C` dürfen A und C einander ziehen. Beim Eintragen und Öffnen zählen „Anna K.“, „Anna K“ und „anna k“ als dieselbe Person. „Anna M.“ ist eine andere Person. Gruppenmitglieder müssen nicht zusätzlich einzeln angegeben werden. Die Liste der Ausschlüsse ist vor der Ziehung bearbeitbar.
 
 ## Entwicklung
 

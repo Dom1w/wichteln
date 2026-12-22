@@ -66,28 +66,37 @@ export function decode(hash) {
   return {names,order};
 }
 
-// A pair introduces both names. A participant may appear in several pairs.
+// Expand each plus-separated group independently. Overlapping groups
+// share participants, but do not imply exclusions between other members.
 export function parseList(text) {
-  const names=[],pairs=[],indices=new Map(),singles=new Set();
+  const names=[],pairs=[],indices=new Map(),singles=new Set(),edges=new Set();
   for(const entry of text.split(/[\r\n,;]+/).map(clean).filter(Boolean)){
     const parts=entry.split('+').map(clean);
-    if(parts.length>2 || parts.some(s=>!s))
-      throw Error('Bitte gib pro Paar zwei Namen an, zum Beispiel Anna + Franz.');
+    if(parts.some(s=>!s))
+      throw Error('Vor und nach jedem + muss ein Name stehen.');
     const ids=parts.map(name=>{
       const k=key(name);
       if(!indices.has(k)){
+        if(names.length>=40) throw Error('Bitte gib höchstens 40 Personen ein.');
         indices.set(k,names.length);
         names.push(name);
       }
       return indices.get(k);
     });
-    const [a,b]=ids;
     if(ids.length===1){
-      if(singles.has(a)) throw Error('Ein Name steht zweimal einzeln in der Liste. Verwende bei gleichen Namen einen Zusatz.');
-      singles.add(a);
-    }else{
-      if(a===b) throw Error('Bitte verbinde mit + zwei verschiedene Namen.');
-      if(!pairs.some(p=>p.includes(a)&&p.includes(b))) pairs.push(ids);
+      if(singles.has(ids[0])) throw Error('Ein Name steht zweimal einzeln in der Liste. Verwende bei gleichen Namen einen Zusatz.');
+      singles.add(ids[0]);
+      continue;
+    }
+    if(new Set(ids).size!==ids.length)
+      throw Error('In einer Gruppe kommt ein Name doppelt vor. Verwende bei gleichen Namen einen Zusatz.');
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+      const a=ids[i], b=ids[j];
+      const edge=Math.min(a,b)+'-'+Math.max(a,b);
+      if(!edges.has(edge)){
+        edges.add(edge);
+        pairs.push([a,b]);
+      }
     }
   }
   validate(names);

@@ -1,4 +1,4 @@
-import {key,parseList,asList,draw,encode,decode} from './draw.js?v=3';
+import {key,parseList,asList,draw,encode,decode} from './draw.js?v=6';
 const $=id=>document.getElementById(id);
 const body=document.body;
 let names=[],pairs=[],group,scene,context,timeout;
@@ -112,7 +112,6 @@ $('namesForm').onsubmit=e=>{
     $(id).replaceChildren(...names.map((name,i)=>new Option(name,String(i))));
   }
   $('second').selectedIndex=1;
-  $('count').textContent=names.length+' Personen';
   renderPairs();
   show('rules');
 };
@@ -141,7 +140,7 @@ $('pairForm').onsubmit=e=>{
 };
 $('draw').onclick=()=>{
   const order=draw(names.length,pairs);
-  if(!order) return $('error').textContent='So geht die Ziehung nicht auf. Entferne einen Ausschluss oder füge Personen hinzu.';
+  if(!order) return $('error').textContent='So geht die Ziehung nicht auf. Eine Familie darf höchstens die Hälfte der Runde ausmachen. Füge weitere Personen hinzu oder entferne Ausschlüsse.';
   const hash=encode(names,order);
   $('url').value=location.origin+location.pathname+hash;
   group=decode(hash);

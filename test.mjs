@@ -40,7 +40,7 @@ for(const input of ['Anna+Franz, Lisa, Max','Anna + Franz\nLisa\nMax','Anna + Fr
 assert.deepEqual(parseList(asList(sample.names,sample.pairs)),sample);
 assert.deepEqual(parseList('Anna+Franz, Lisa\n Max, Anna+Lisa').pairs,[[0,1],[0,2]]);
 assert.deepEqual(parseList('A,B\nC;D').names,['A','B','C','D']);
-for(const invalid of ['Anna+','+Max','A+B+C','A+a','A,a,B','A++B']){
+for(const invalid of ['Anna+','+Max','A+B+C+a','A+a','A,a,B','A++B']){
   assert.throws(()=>parseList(invalid));
 }
 console.log('Bulk input checks passed.');
@@ -52,3 +52,22 @@ assert.throws(()=>parseList('Anna K. + anna k'));
 assert.throws(()=>parseList('Anna K., Anna K, Franz'));
 assert.throws(()=>parseList('..., Peter'));
 console.log('Initial checks passed.');
+
+const family=parseList('Anna K + Franz F. + Lisa + Max\nMaria, Lukas, Eva + Paul');
+assert.equal(family.names.length,8);
+assert.deepEqual(family.pairs,[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3],[6,7]]);
+for(let i=0;i<100;i++){
+  const result=draw(8,family.pairs);
+  assert.equal(new Set(result).size,8);
+  assert.ok(result.slice(0,4).every(j=>j>=4));
+  assert.ok(result.slice(4).every(j=>j<4));
+}
+assert.equal(draw(7,family.pairs.slice(0,6)),null);
+const mixed=parseList('A+B+C, b + C + D, A + B, E, F');
+assert.equal(mixed.names.length,6);
+assert.equal(mixed.pairs.length,5);
+assert.ok(!mixed.pairs.some(pair=>pair.includes(0)&&pair.includes(3)));
+assert.equal(parseList(asList(mixed.names,mixed.pairs)).pairs.length,5);
+assert.throws(()=>parseList('Anna K + Max + anna k.'));
+assert.equal(parseList(Array.from({length:40},(_,i)=>String(i)).join('+')).pairs.length,780);
+console.log('Family exclusion checks passed.');
